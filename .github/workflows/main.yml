@@ -1,0 +1,53 @@
+name: Flutter CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting and static analysis
+        run: flutter analyze
+
+      - name: Run unit and widget tests
+        run: flutter test
+
+      - name: Build Flutter web app
+        run: flutter build web --release
+
+      - name: Verify Flutter web build serves
+        run: |
+          python3 -m http.server 8080 --directory build/web &
+          APP_PID=$!
+          trap "kill $APP_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 15); do
+            if curl -fsS http://127.0.0.1:8080/ > /dev/null; then
+              echo "Flutter web app served successfully."
+              exit 0
+            fi
+            sleep 1
+          done
+
+          echo "Flutter web app failed to respond within 15 seconds."
+          exit 1
