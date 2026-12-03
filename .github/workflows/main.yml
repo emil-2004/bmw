@@ -27,7 +27,9 @@ jobs:
         run: flutter pub get
 
       - name: Check formatting and static analysis
-        run: flutter analyze
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze
 
       - name: Run unit and widget tests
         run: flutter test

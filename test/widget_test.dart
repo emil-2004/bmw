@@ -3,8 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_zoople/main.dart';
 
 void main() {
-  testWidgets('BMW Showroom displays Coupes, M Competition, and real images',
-      (WidgetTester tester) async {
+  testWidgets('BMW Showroom displays Coupes, M Competition, and real images', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const BmwShowroomApp());
     await tester.pumpAndSettle();
 

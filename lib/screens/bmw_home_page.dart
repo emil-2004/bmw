@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../data/bmw_catalog.dart';
 import '../models/bmw_car.dart';
 import '../theme/bmw_theme.dart';
@@ -82,10 +83,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
                     borderRadius: BorderRadius.circular(14),
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
-                      child: Image.asset(
-                        car.imageAsset,
-                        fit: BoxFit.cover,
-                      ),
+                      child: Image.asset(car.imageAsset, fit: BoxFit.cover),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -149,8 +147,9 @@ class _BmwHomePageState extends State<BmwHomePage> {
                       const Spacer(),
                       FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor:
-                              isM ? BmwTheme.mRed : BmwTheme.bmwBlue,
+                          backgroundColor: isM
+                              ? BmwTheme.mRed
+                              : BmwTheme.bmwBlue,
                         ),
                         onPressed: () => Navigator.of(ctx).pop(),
                         child: const Text('Close'),
@@ -174,17 +173,11 @@ class _BmwHomePageState extends State<BmwHomePage> {
         children: [
           Text(
             label,
-            style: const TextStyle(
-              fontSize: 13,
-              color: BmwTheme.textSecondary,
-            ),
+            style: const TextStyle(fontSize: 13, color: BmwTheme.textSecondary),
           ),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -214,8 +207,10 @@ class _BmwHomePageState extends State<BmwHomePage> {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: BmwTheme.surfaceElevated,
                     borderRadius: BorderRadius.circular(6),
@@ -248,9 +243,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
           ),
 
           // Hero Banner
-          SliverToBoxAdapter(
-            child: _buildHeroSection(),
-          ),
+          SliverToBoxAdapter(child: _buildHeroSection()),
 
           // Filter Bar
           SliverToBoxAdapter(
@@ -271,8 +264,10 @@ class _BmwHomePageState extends State<BmwHomePage> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  _filterChip('All Models (${BmwCatalog.cars.length})',
-                      _FilterMode.all),
+                  _filterChip(
+                    'All Models (${BmwCatalog.cars.length})',
+                    _FilterMode.all,
+                  ),
                   _filterChip('BMW Coupes (5)', _FilterMode.coupe),
                   _filterChip('M Competition (4)', _FilterMode.mCompetition),
                 ],
@@ -289,8 +284,8 @@ class _BmwHomePageState extends State<BmwHomePage> {
                 final crossAxisCount = width >= 1150
                     ? 3
                     : width >= 720
-                        ? 2
-                        : 1;
+                    ? 2
+                    : 1;
                 return SliverGrid(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
@@ -339,10 +334,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF141B29),
-            Color(0xFF0C1018),
-          ],
+          colors: [Color(0xFF141B29), Color(0xFF0C1018)],
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -400,7 +392,9 @@ class _BmwHomePageState extends State<BmwHomePage> {
                       style: FilledButton.styleFrom(
                         backgroundColor: BmwTheme.bmwBlue,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 14),
+                          horizontal: 20,
+                          vertical: 14,
+                        ),
                       ),
                       onPressed: () =>
                           setState(() => _filter = _FilterMode.coupe),
@@ -410,7 +404,9 @@ class _BmwHomePageState extends State<BmwHomePage> {
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: BmwTheme.border),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 14),
+                          horizontal: 20,
+                          vertical: 14,
+                        ),
                       ),
                       onPressed: () =>
                           setState(() => _filter = _FilterMode.mCompetition),
@@ -428,10 +424,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(
-                  'assets/images/bmw_m4_comp.jpg',
-                  fit: BoxFit.cover,
-                ),
+                Image.asset('assets/images/bmw_m4_comp.jpg', fit: BoxFit.cover),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -460,12 +453,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
               ],
             );
           }
-          return Column(
-            children: [
-              heroPhoto,
-              textBlock,
-            ],
-          );
+          return Column(children: [heroPhoto, textBlock]);
         },
       ),
     );
@@ -479,9 +467,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
       onSelected: (_) => setState(() => _filter = mode),
       selectedColor: BmwTheme.bmwBlue,
       backgroundColor: BmwTheme.surface,
-      side: BorderSide(
-        color: selected ? BmwTheme.bmwBlue : BmwTheme.border,
-      ),
+      side: BorderSide(color: selected ? BmwTheme.bmwBlue : BmwTheme.border),
     );
   }
 
@@ -499,10 +485,7 @@ class _BmwHomePageState extends State<BmwHomePage> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(
-                  car.imageAsset,
-                  fit: BoxFit.cover,
-                ),
+                Image.asset(car.imageAsset, fit: BoxFit.cover),
                 DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -524,7 +507,9 @@ class _BmwHomePageState extends State<BmwHomePage> {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: (isM ? BmwTheme.mRed : BmwTheme.bmwBlue)
                               .withValues(alpha: 0.9),
@@ -542,7 +527,9 @@ class _BmwHomePageState extends State<BmwHomePage> {
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.55),
                           borderRadius: BorderRadius.circular(12),
@@ -626,10 +613,13 @@ class _BmwHomePageState extends State<BmwHomePage> {
                       const SizedBox(width: 8),
                       FilledButton(
                         style: FilledButton.styleFrom(
-                          backgroundColor:
-                              isM ? BmwTheme.mRed : BmwTheme.bmwBlue,
+                          backgroundColor: isM
+                              ? BmwTheme.mRed
+                              : BmwTheme.bmwBlue,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 10),
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
@@ -653,17 +643,11 @@ class _BmwHomePageState extends State<BmwHomePage> {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 10,
-            color: BmwTheme.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 10, color: BmwTheme.textSecondary),
         ),
         Text(
           value,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ],
     );
